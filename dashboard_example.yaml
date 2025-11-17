@@ -1,0 +1,104 @@
+# Claude Usage Dashboard Example
+# Add this to your Lovelace dashboard
+# Matches the Claude.ai usage page layout
+
+type: vertical-stack
+cards:
+  # Current Session (5-hour window)
+  - type: entities
+    title: Current Session
+    entities:
+      - entity: sensor.claude_current_session_5_hour
+        name: Usage
+        icon: mdi:timer-sand
+        secondary_info: last-changed
+      - type: attribute
+        entity: sensor.claude_current_session_5_hour
+        attribute: resets_at
+        name: Resets At
+        format: relative
+
+  # Weekly Limits
+  - type: entities
+    title: Weekly Limits
+    entities:
+      - entity: sensor.claude_all_models_weekly
+        name: All Models
+        icon: mdi:calendar-week
+        secondary_info: last-changed
+      - type: attribute
+        entity: sensor.claude_all_models_weekly
+        attribute: resets_at
+        name: Resets At
+        format: datetime
+      - type: divider
+      - entity: sensor.claude_opus_only_weekly
+        name: Opus Only
+        icon: mdi:star
+      - type: divider
+      - entity: sensor.claude_usage_status
+        name: Overall Status
+        icon: mdi:information
+
+  # Gauges (matching Claude UI style)
+  - type: horizontal-stack
+    cards:
+      - type: gauge
+        entity: sensor.claude_current_session_5_hour
+        name: Current Session (5-hour)
+        min: 0
+        max: 100
+        needle: true
+        severity:
+          green: 0
+          yellow: 70
+          red: 90
+
+      - type: gauge
+        entity: sensor.claude_all_models_weekly
+        name: All Models (Weekly)
+        min: 0
+        max: 100
+        needle: true
+        severity:
+          green: 0
+          yellow: 70
+          red: 90
+
+  # Usage History Graph
+  - type: history-graph
+    title: Usage Trends (Last 7 Days)
+    hours_to_show: 168
+    entities:
+      - entity: sensor.claude_current_session_5_hour
+        name: Current Session (5-hour)
+      - entity: sensor.claude_all_models_weekly
+        name: All Models (Weekly)
+      - entity: sensor.claude_opus_only_weekly
+        name: Opus Only
+
+# Alternative: Compact Card Version
+# Uncomment to use a more compact layout
+#
+# type: custom:stack-in-card
+# cards:
+#   - type: glance
+#     title: Claude Usage
+#     entities:
+#       - entity: sensor.claude_5_hour_usage
+#         name: 5-Hour
+#       - entity: sensor.claude_daily_usage
+#         name: Daily
+#       - entity: sensor.claude_opus_usage
+#         name: Opus
+#
+#   - type: mini-graph-card
+#     entities:
+#       - entity: sensor.claude_daily_usage
+#         name: Daily Usage
+#     hours_to_show: 168
+#     line_width: 2
+#     points_per_hour: 0.25
+#     show:
+#       labels: true
+#       points: false

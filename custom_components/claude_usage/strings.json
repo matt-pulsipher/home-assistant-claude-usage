@@ -1,0 +1,55 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Claude Usage Setup",
+        "description": "Enter your Claude session key to track your usage",
+        "data": {
+          "session_key": "Session Key (from claude.ai cookies)",
+          "update_interval": "Update interval (minutes, 1-1440)"
+        },
+        "data_description": {
+          "session_key": "Found in browser DevTools → Application → Cookies → claude.ai",
+          "update_interval": "How often to check usage (default: 5 minutes)"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "Invalid session key. Please check your session key and try again.",
+      "unknown": "An unknown error occurred. Please try again."
+    },
+    "abort": {
+      "already_configured": "This Claude account is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Claude Usage Options",
+        "description": "Configure update interval",
+        "data": {
+          "update_interval": "Update interval (minutes, 1-1440)"
+        },
+        "data_description": {
+          "update_interval": "How often to check usage. Lower = more up-to-date, higher = less API calls"
+        }
+      }
+    }
+  },
+  "reconfigure": {
+    "step": {
+      "reconfigure": {
+        "title": "Reconfigure Claude Usage",
+        "description": "Update your Claude session key and settings",
+        "data": {
+          "session_key": "Session Key (from claude.ai cookies)",
+          "update_interval": "Update interval (minutes, 1-1440)"
+        },
+        "data_description": {
+          "session_key": "Found in browser DevTools → Application → Cookies → claude.ai",
+          "update_interval": "How often to check usage (default: 5 minutes)"
+        }
+      }
+    }
+  }
+}
