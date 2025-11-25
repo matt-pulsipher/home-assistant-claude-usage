@@ -27,7 +27,7 @@ async def async_setup_entry(
     sensors = [
         ClaudeUsageSensor(coordinator, "five_hour", "Current Session (5-hour)", "mdi:timer-sand", unit="%"),
         ClaudeUsageSensor(coordinator, "seven_day", "All Models (Weekly)", "mdi:calendar-week", unit="%"),
-        ClaudeUsageSensor(coordinator, "opus", "Opus Only (Weekly)", "mdi:star", unit="%"),
+        ClaudeUsageSensor(coordinator, "sonnet", "Sonnet Only (Weekly)", "mdi:star", unit="%"),
         ClaudeStatusSensor(coordinator, "status", "Usage Status", "mdi:information"),
     ]
 
@@ -68,8 +68,11 @@ class ClaudeUsageSensor(CoordinatorEntity, SensorEntity):
         elif self._sensor_type == "seven_day":
             return round(data.get("seven_day", {}).get("utilization", 0), 1)
 
-        elif self._sensor_type == "opus":
-            return round(data.get("seven_day_opus", {}).get("utilization", 0), 1)
+        elif self._sensor_type == "sonnet":
+            sonnet_data = data.get("seven_day_sonnet")
+            if sonnet_data is None:
+                return None
+            return round(sonnet_data.get("utilization", 0), 1)
 
         return None
 
@@ -87,8 +90,10 @@ class ClaudeUsageSensor(CoordinatorEntity, SensorEntity):
             attrs["resets_at"] = data.get("five_hour", {}).get("resets_at")
         elif self._sensor_type == "seven_day":
             attrs["resets_at"] = data.get("seven_day", {}).get("resets_at")
-        elif self._sensor_type == "opus":
-            attrs["resets_at"] = data.get("seven_day_opus", {}).get("resets_at")
+        elif self._sensor_type == "sonnet":
+            sonnet_data = data.get("seven_day_sonnet")
+            if sonnet_data:
+                attrs["resets_at"] = sonnet_data.get("resets_at")
 
         return attrs
 
@@ -134,8 +139,11 @@ class ClaudeStatusSensor(CoordinatorEntity, SensorEntity):
 
         data = self.coordinator.data
 
+        sonnet_data = data.get("seven_day_sonnet")
+        sonnet_util = sonnet_data.get("utilization", 0) if sonnet_data else 0
+
         return {
             "five_hour": f"{data.get('five_hour', {}).get('utilization', 0):.1f}%",
-            "daily": f"{data.get('seven_day', {}).get('utilization', 0):.1f}%",
-            "opus": f"{data.get('seven_day_opus', {}).get('utilization', 0):.1f}%",
+            "weekly": f"{data.get('seven_day', {}).get('utilization', 0):.1f}%",
+            "sonnet": f"{sonnet_util:.1f}%",
         }
